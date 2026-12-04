@@ -1,34 +1,31 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { playSparkleSound } from '../../utils/soundEffects';
 import { fireGoldenSparkles } from '../../utils/confetti';
 
 export default function Scene2_Countdown({ onNext }) {
   const [count, setCount] = useState(3);
+  const onNextRef = useRef(onNext);
 
   useEffect(() => {
-    // Play sparkle sound on count 3
-    playSparkleSound();
-    fireGoldenSparkles(0.5, 0.5);
-
-    const timer = setInterval(() => {
-      setCount((prev) => {
-        if (prev > 1) {
-          playSparkleSound();
-          fireGoldenSparkles(0.5, 0.5);
-          return prev - 1;
-        } else {
-          clearInterval(timer);
-          setTimeout(() => {
-            onNext();
-          }, 800);
-          return 0;
-        }
-      });
-    }, 1250);
-
-    return () => clearInterval(timer);
+    onNextRef.current = onNext;
   }, [onNext]);
+
+  useEffect(() => {
+    if (count > 0) {
+      playSparkleSound();
+      fireGoldenSparkles(0.5, 0.5);
+      const timer = setTimeout(() => {
+        setCount((prev) => prev - 1);
+      }, 1250);
+      return () => clearTimeout(timer);
+    }
+
+    const nextTimer = setTimeout(() => {
+      onNextRef.current();
+    }, 800);
+    return () => clearTimeout(nextTimer);
+  }, [count]);
 
   return (
     <motion.div

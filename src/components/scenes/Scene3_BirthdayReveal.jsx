@@ -118,11 +118,11 @@ export default function Scene3_BirthdayReveal({ onNext }) {
               damping: 14
             }}
             whileHover={{ scale: 1.22, rotate: 6, color: '#D9C9EB' }}
-            className="font-cursive text-glow-gold"
+            className="font-fairytale text-glow-gold"
             style={{
-              fontSize: 'clamp(3.8rem, 12vw, 8rem)',
+              fontSize: 'clamp(3.6rem, 11.5vw, 7.6rem)',
               color: '#E8C98D',
-              fontWeight: 'bold',
+              fontWeight: 700,
               cursor: 'pointer',
               display: 'inline-block',
               lineHeight: 1

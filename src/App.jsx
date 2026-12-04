@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Maximize2, Sparkles } from 'lucide-react';
 import BackgroundCanvas from './components/BackgroundCanvas';
@@ -126,9 +126,9 @@ export default function App() {
     }
   };
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     setCurrentScene((prev) => (prev < 8 ? prev + 1 : 0));
-  };
+  }, []);
 
   const handleSelectScene = (index) => {
     setCurrentScene(index);

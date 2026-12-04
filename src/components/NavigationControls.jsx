@@ -89,11 +89,11 @@ export default function NavigationControls({
         >
           <BotanicalBloom size={26} petalColor="#D9C9EB" innerPetalColor="#F3EBDD" centerColor="#E8C98D" leafColor="#A9BBA5" />
           <span
-            className="font-cursive"
+            className="font-fairytale"
             style={{
               fontSize: '1.45rem',
               color: '#F3EBDD',
-              fontWeight: 'bold',
+              fontWeight: 700,
               letterSpacing: '0.04em'
             }}
           >

@@ -86,7 +86,10 @@ export default function Scene1_Welcome({ onNext, onSetMusic }) {
             marginBottom: 20
           }}
         >
-          <Sparkles size={15} /> A Fairytale for Ammuu
+          <Sparkles size={15} /> A Fairytale for{' '}
+          <span className="font-fairytale" style={{ fontWeight: 700, fontSize: '1.1em' }}>
+            Ammuu
+          </span>
         </span>
 
         <h1
