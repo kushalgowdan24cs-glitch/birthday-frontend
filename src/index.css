@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Midnight Botanical + Champagne Gold + Soft Lavender Palette */
+  --color-sage-deep: #263B35;
+  --color-sage-shadow: #1A2A25;
+  --color-sage-elevated: #2F4840;
+  --color-sage-mist: #A9BBA5;
+  --color-lavender: #D9C9EB;
+  --color-lavender-muted: #B8A5CF;
+  --color-champagne: #E8C98D;
+  --color-champagne-light: #F4E1B8;
+  --color-champagne-deep: #C49E5A;
+  --color-ivory: #F3EBDD;
+  --color-ivory-soft: #FBF7F0;
+
+  --font-cursive: 'Great Vibes', cursive;
+  --font-handwriting: 'Caveat', cursive;
+  --font-fairytale: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #2E473F 0%, #263B35 55%, #1A2A25 100%);
+  font-family: var(--font-sans);
+  color: var(--color-ivory);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Typography Helpers */
+.font-cursive {
+  font-family: var(--font-cursive);
+}
+
+.font-handwriting {
+  font-family: var(--font-handwriting);
+}
+
+.font-fairytale {
+  font-family: var(--font-fairytale);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Botanical Glassmorphism Styles */
+.glass-panel {
+  background: rgba(31, 49, 44, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(232, 201, 141, 0.28);
+  box-shadow: 0 20px 44px rgba(10, 20, 17, 0.42),
+              0 1px 2px rgba(243, 235, 221, 0.14) inset;
+}
+
+.glass-pill {
+  background: rgba(29, 46, 41, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(232, 201, 141, 0.34);
+  box-shadow: 0 8px 26px rgba(10, 20, 17, 0.36),
+              0 1px 0 rgba(243, 235, 221, 0.12) inset;
+}
+
+.glass-card {
+  background: rgba(243, 235, 221, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(232, 201, 141, 0.55);
+  box-shadow: 0 25px 55px -12px rgba(12, 24, 20, 0.5),
+              0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+}
+
+/* Glow Effects */
+.text-glow-gold {
+  text-shadow: 0 0 16px rgba(232, 201, 141, 0.45),
+               0 0 32px rgba(232, 201, 141, 0.22);
+}
+
+.text-glow-lavender {
+  text-shadow: 0 0 16px rgba(217, 201, 235, 0.4),
+               0 0 32px rgba(169, 187, 165, 0.2);
+}
+
+.box-glow-gold {
+  box-shadow: 0 0 28px rgba(232, 201, 141, 0.28),
+              0 12px 30px rgba(12, 24, 20, 0.45);
+}
+
+.box-glow-lavender {
+  box-shadow: 0 0 28px rgba(217, 201, 235, 0.24),
+              0 12px 30px rgba(12, 24, 20, 0.45);
+}
+
+/* Fairytale Botanical Button */
+.btn-magical {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 34px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(232, 201, 141, 0.95) 0%, rgba(212, 177, 114, 0.95) 55%, rgba(232, 201, 141, 0.9) 100%);
+  color: #1D2E29;
+  font-family: var(--font-fairytale);
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(243, 235, 221, 0.75);
+  box-shadow: 0 12px 30px rgba(12, 24, 20, 0.45),
+              0 0 18px rgba(243, 235, 221, 0.35) inset;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-magical:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 16px 38px rgba(232, 201, 141, 0.35),
+              0 0 22px rgba(251, 247, 240, 0.65) inset;
+}
+
+.btn-magical:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-magical::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent,
+    rgba(251, 247, 240, 0.55),
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: shineSweep 4.5s infinite linear;
+}
+
+/* Animations */
+@keyframes shineSweep {
+  0% { transform: translateX(-100%) rotate(25deg); }
+  25%, 100% { transform: translateX(100%) rotate(25deg); }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
+}
+
+@keyframes floatSway {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  33% { transform: translate(-6px, -12px) rotate(-3deg); }
+  66% { transform: translate(6px, -6px) rotate(3deg); }
+}
+
+@keyframes pulseGlowRing {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.08); opacity: 0.3; }
+}
+
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: scale(1) skewX(0deg);
+    filter: drop-shadow(0 0 10px #E8C98D) drop-shadow(0 0 20px rgba(232, 201, 141, 0.65));
+  }
+  25% {
+    transform: scale(1.08, 0.95) skewX(2deg);
+    filter: drop-shadow(0 0 14px #F4E1B8) drop-shadow(0 0 24px rgba(232, 201, 141, 0.75));
+  }
+  50% {
+    transform: scale(0.96, 1.05) skewX(-2deg);
+    filter: drop-shadow(0 0 8px #E8C98D) drop-shadow(0 0 18px rgba(212, 165, 92, 0.7));
+  }
+  75% {
+    transform: scale(1.03, 1.02) skewX(1deg);
+    filter: drop-shadow(0 0 12px #F4E1B8) drop-shadow(0 0 22px rgba(232, 201, 141, 0.7));
+  }
+}
+
+@keyframes butterflyFly {
+  0% { transform: translate(0, 0) scale(1) rotate(5deg); }
+  25% { transform: translate(40px, -30px) scale(1.05) rotate(-8deg); }
+  50% { transform: translate(80px, 10px) scale(0.95) rotate(12deg); }
+  75% { transform: translate(130px, -20px) scale(1.02) rotate(-5deg); }
+  100% { transform: translate(180px, 0px) scale(1) rotate(5deg); }
+}
+
+@keyframes wingFlap {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.25); }
+}
+
+@keyframes smokeRise {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-30px) scale(1.2) translateX(10px);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-70px) scale(2) translateX(-15px);
+    opacity: 0;
+  }
+}
+
+/* Light rays effect - soft champagne and warm ivory illumination */
+.light-rays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(232, 201, 141, 0.2) 0%,
+    rgba(217, 201, 235, 0.08) 42%,
+    transparent 74%
+  );
+  filter: blur(14px);
+}
+
+/* Custom Scrollbar for letter */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(169, 187, 165, 0.2);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(196, 158, 90, 0.55);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(196, 158, 90, 0.85);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .btn-magical::before {
+    animation: none;
+  }
+}
